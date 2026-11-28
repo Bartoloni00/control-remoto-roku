@@ -115,11 +115,6 @@ impl VoiceManager {
                                         }
                                     }
                                 }
-                            } else {
-                                let partial = recognizer.partial_result().partial.trim().to_string();
-                                if !partial.is_empty() {
-                                    println!("[STT parcial] {partial}");
-                                }
                             }
                         }
                         Err(e) => eprintln!("[Voice] Error en accept_waveform: {e}"),

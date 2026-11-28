@@ -218,7 +218,7 @@ impl eframe::App for RemoteApp {
 
                 ui.add_space(12.0);
 
-                ui.horizontal(|ui| {
+                /*ui.horizontal(|ui| {
                     ui.label(RichText::new("🎙️ Voz/IA:").strong());
                     let resp = ui.add(
                         egui::TextEdit::singleline(&mut self.voice_input)
@@ -229,7 +229,7 @@ impl eframe::App for RemoteApp {
                         self.voice_manager.handle_spoken_text(&self.ip, &self.voice_input);
                         self.voice_input.clear();
                     }
-                });
+                });*/
 
                 // Componente Shortcuts
                 shortcuts::render(

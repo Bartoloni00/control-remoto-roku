@@ -32,20 +32,47 @@ pub fn render(
         ui.add_space(8.0);
 
         let voice_on = voice.mic.is_enabled();
-        let label = if voice_on {
-            "● Voz: ON"
+        let (icon, fill, tooltip) = if voice_on {
+            (
+                egui::include_image!("../../assets/icons/mic-off.svg"),
+                Color32::from_rgb(34, 139, 34),
+                "Desactivar micrófono",
+            )
         } else {
-            "○ Voz: OFF"
+            (
+                egui::include_image!("../../assets/icons/mic-on.svg"),
+                Color32::from_rgb(139, 0, 0),
+                "Activar micrófono",
+            )
         };
 
-        let btn = egui::Button::new(label).fill(if voice_on {
-            Color32::from_rgb(34, 139, 34)
-        } else {
-            Color32::from_rgb(65, 65, 75)
-        });
+        let btn_size = 36.0;
+        let icon_size = 20.0;
 
-        let voice_btn = ui.add(btn).on_hover_cursor(CursorIcon::PointingHand);
-        if voice_btn.clicked() {
+        let (rect, resp) = ui.allocate_exact_size(
+            egui::vec2(btn_size, btn_size),
+            egui::Sense::click(),
+        );
+
+        let resp = resp
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .on_hover_text(tooltip);
+
+        let bg = if resp.hovered() {
+            fill.linear_multiply(1.15)
+        } else {
+            fill
+        };
+
+        ui.painter().circle_filled(rect.center(), btn_size / 2.0, bg);
+
+        let icon_rect = egui::Rect::from_center_size(
+            rect.center(),
+            egui::vec2(icon_size, icon_size),
+        );
+        egui::Image::new(icon).paint_at(ui, icon_rect);
+
+        if resp.clicked() {
             voice.mic.toggle();
         }
     });

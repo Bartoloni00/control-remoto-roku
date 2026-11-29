@@ -22,7 +22,7 @@ pub fn parse_voice_command(text: &str) -> Option<Cmd> {
         Some(Cmd::Launch("61322".to_string()))
     } else if clean.contains("youtube") {
         Some(Cmd::Launch("837".to_string()))
-    } else if clean.contains("spotify") {
+    } else if clean.contains("spotify") || clean.contains("música") {
         Some(Cmd::Launch("22297".to_string()))
     } else {
         None

@@ -30,11 +30,11 @@ impl VoiceManager {
 
     pub fn handle_spoken_text(&self, ip: &str, text: &str) -> bool {
         if let Some(cmd) = parser::parse_voice_command(text) {
-            println!("[Voice] Comando interpretado con éxito: {text:?} -> {cmd:?}");
+            // println!("[Voice] Comando interpretado con éxito: {text:?} -> {cmd:?}");
             let _ = self.cmd_tx.send((ip.to_string(), cmd));
             true
         } else {
-            println!("[Voice] Texto no reconocido como comando: {text:?}");
+            // println!("[Voice] Texto no reconocido como comando: {text:?}");
             false
         }
     }
@@ -51,17 +51,17 @@ impl VoiceManager {
                     continue;
                 }
 
-                println!("[STT] \"{raw_text}\"");
+                //println!("[STT] \"{raw_text}\"");
 
                 let Some(clean_text) = voice_filter.should_parse(&raw_text) else {
                     continue;
                 };
 
                 if let Some(cmd) = parser::parse_voice_command(&clean_text) {
-                    println!("[Voice -> Roku] Enviando comando: {cmd:?}");
+                    // println!("[Voice -> Roku] Enviando comando: {cmd:?}");
                     let _ = cmd_tx.send((ROKU_IP.to_string(), cmd));
                 } else {
-                    println!("[Voice] Ignorado/sin comando: \"{clean_text}\"");
+                    // println!("[Voice] Ignorado/sin comando: \"{clean_text}\"");
                 }
             }
         });

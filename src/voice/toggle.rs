@@ -19,10 +19,6 @@ impl MicToggle {
 
     pub fn set_enabled(&self, state: bool) {
         self.enabled.store(state, Ordering::Relaxed);
-        println!(
-            "[Voice] Micrófono {}",
-            if state { "HABILITADO 🎙️" } else { "DESHABILITADO 🔇" }
-        );
     }
 
     pub fn toggle(&self) -> bool {

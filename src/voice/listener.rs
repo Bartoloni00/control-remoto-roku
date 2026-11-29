@@ -23,13 +23,13 @@ pub fn spawn_listener(transcript_tx: Sender<String>, model_path: &'static str) {
         let channels = config.channels() as usize;
         let stream_config = config.config();
 
-        println!(
+        /*println!(
             "[Voice] Dispositivo: {:?} | formato: {:?} | rate: {} | canales: {}",
             device.description(),
             config.sample_format(),
             sample_rate,
             channels
-        );
+        );*/
 
         let Some(model) = Model::new(model_path) else {
             eprintln!("[Voice] ❌ Error al cargar el modelo de Vosk en '{model_path}'.");
@@ -41,7 +41,7 @@ pub fn spawn_listener(transcript_tx: Sender<String>, model_path: &'static str) {
             return;
         };
 
-        println!("[Voice] 🎙️ ¡Motor de voz offline activo y escuchando!");
+        // println!("[Voice] 🎙️ ¡Motor de voz offline activo y escuchando!");
 
         let err_fn = |err| eprintln!("[Voice] Error en el stream de audio: {err}");
 
